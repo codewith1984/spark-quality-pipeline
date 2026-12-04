@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "setup": "integrated",
+  "languages": [
+    "JavaScript/TypeScript",
+    "TypeScript"
+  ],
+  "stacks": [
+    "Node.js",
+    "TypeScript",
+    "React/Next"
+  ],
+  "markers": [
+    "package.json",
+    "tsconfig.json"
+  ],
+  "packageName": "spark-quality-pipeline",
+  "suggestedRun": "npm run dev",
+  "createdAt": "2026-12-04T03:19:36.283Z",
+  "tool": "xgrok"
+}
