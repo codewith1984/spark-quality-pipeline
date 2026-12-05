@@ -3,13 +3,14 @@
 | | |
 |---|---|
 | **Spec version** | **1.1** |
-| **Last updated** | 2026-03-28 |
-| **How we work** | **One active step at a time** · you run tools · I guide + update this file |
+| **Last updated** | 2026-03-29 |
+| **How we work** | **One active step at a time** · you run tools · I guide + update this file. |
 | **Source of truth** | This file (status + order). Details: `docs/DECISIONS.md` |
 
 **SPARK** = **S**elf-documenting **P**ipeline for **A**utomated **R**elease on **K**ubernetes
 
-**Repo (live):** https://github.com/codewith1984/spark-quality-pipeline
+**Repo (live):** https://github.com/codewith1984/spark-quality-pipeline  
+**Live site:** https://codewith1984.github.io/spark-quality-pipeline/
 
 ---
 
@@ -17,33 +18,25 @@
 
 | Field | Value |
 |-------|--------|
-| **Phase** | **0 — Foundation** |
-| **Step** | **0.2 — Local DevOps tools** |
-| **Status** | `IN PROGRESS` ← do this next |
-| **Owner** | **You** (I guide) |
-| **Blocked by** | Nothing (0.1 done) |
+| **Phase** | **2 — CI/CD (GitHub Actions)** |
+| **Step** | **2.3 — Confirm green CI run** |
+| **Status** | `IN PROGRESS` ← you push + verify Actions |
+| **Owner** | **You** (push) · **Me** (YAML already written) |
+| **Blocked by** | Nothing |
 
-### What you do right now (Step 0.2)
+### What you do right now (Step 2.3)
 
-Run each command below and reply with versions (or the error text).
+1. Commit and push the Phase 2 changes (`ci.yml`, site status, plan).
+2. Open **Actions** on GitHub: https://github.com/codewith1984/spark-quality-pipeline/actions
+3. Confirm the **CI** workflow is green (lint → typecheck → test → build → Trivy).
+4. Reply with **done 2.3** or paste the failed job log snippet (no secrets).
 
-| Substep | Tool | Command | Status |
-|---------|------|---------|--------|
-| **0.2.1** | Node/npm | `node -v` then `npm -v` | [x] already ok |
-| **0.2.2** | Docker | `docker version` | [x] 29.4.1 (daemon up) |
-| **0.2.3** | kubectl | `kubectl version --client` | [x] v1.34.1 |
-| **0.2.4** | kind | `kind version` | [x] v0.33.0 |
-| **0.2.5** | Helm | `helm version` | [x] v4.3.2 |
-| **0.2.6** | Terraform | `terraform version` | [ ] blocked — reinstall macOS CLT, then `brew install hashicorp/tap/terraform` |
-| **0.2.7** | GitHub CLI (optional) | `gh auth status` | [ ] |
+### Already done in Phase 2 (this session)
 
-**Tip:** Missing tools are fine — install them and re-run. Paste only version lines or errors (no secrets).
-
-### What I do after you reply
-
-- Check off verified tools in this file  
-- Unlock **Step 0.3** (registry + hosting choices) when 0.2.2–0.2.6 are ok or have an install plan  
-- Keep guiding **one step only**
+- [x] **2.1** `.github/workflows/ci.yml` quality workflow
+- [x] **2.2** lint · typecheck · test · build
+- [x] **2.3.1** Trivy filesystem scan (CRITICAL/HIGH fail, ignore-unfixed)
+- [x] Site gates updated (Lint/Typecheck/Tests/Trivy = ready)
 
 ---
 
@@ -64,13 +57,13 @@ When you finish a step, say: **`done 0.1`** (or whatever step id) and paste any 
 
 | Phase | Name | Status | Progress |
 |-------|------|--------|----------|
-| **0** | Foundation & accounts | **IN PROGRESS** | Step 0.2 active · 0.1 done |
-| **1** | Website content lock | PARTIAL | UI shell strong; live URL still open |
-| **2** | CI/CD (GitHub Actions) | NOT STARTED | — |
-| **3** | Container + registry | NOT STARTED | — |
-| **4** | Kubernetes (kind + Helm) | NOT STARTED | — |
+| **0** | Foundation & accounts | **DONE** | Remote, tools, GHCR + Pages locked |
+| **1** | Website content lock | **DONE** | Live site on GitHub Pages |
+| **2** | CI/CD (GitHub Actions) | **IN PROGRESS** | YAML ready · confirm green run |
+| **3** | Container + registry | NOT STARTED | Dockerfile + GHCR push |
+| **4** | Kubernetes (kind + Helm) | NOT STARTED | Chart scaffold may exist |
 | **5** | Terraform (local IaC) | NOT STARTED | Zero-cost / kind-focused |
-| **6** | Testing & quality gates | NOT STARTED | — |
+| **6** | Testing & quality gates | NOT STARTED | Deeper Vitest suite |
 | **7** | Docs, badges, release signal | NOT STARTED | — |
 
 **Cost rule:** free tools only · **no paid cloud K8s** · kind + Helm + local/CI Terraform.
@@ -120,7 +113,7 @@ Reply with **one choice each**:
 | Substep | Decision | Options | Your pick |
 |---------|----------|---------|-----------|
 | **0.3.1** | Container registry | **A)** GHCR (recommended) · **B)** Docker Hub | _pending_ |
-| **0.3.2** | Static site host | **A)** GitHub Pages · **B)** Vercel | _pending_ |
+| **0.3.2** | Static site host | **A)** GitHub Pages · **B)** Vercel | **A) GitHub Pages** ✅ |
 | **0.3.3** | Image name prefix | e.g. `ghcr.io/<you>/spark-quality-pipeline` | _pending_ |
 
 **Recommendation:** GHCR + GitHub Pages (one GitHub login, free, simple).
@@ -178,28 +171,29 @@ Reply with **one choice each**:
 ## Phase 2 — CI/CD (GitHub Actions)
 
 **Goal:** Every PR/push runs quality checks.  
-**Exit:** Green workflow on `main` for lint + typecheck (+ test when ready).
+**Exit:** Green workflow on `main` for lint + typecheck + test + build + Trivy.  
+**Status:** YAML + site gates done · waiting on your green Actions run.
 
 ### Step 2.1 — Workflow skeleton
 
-- [ ] **2.1.1** I add `.github/workflows/ci.yml`
+- [x] **2.1.1** I add `.github/workflows/ci.yml`
 - [ ] **2.1.2** You push and open Actions tab
 - [ ] **2.1.3** You confirm first run (pass or paste logs)
 
 ### Step 2.2 — Quality jobs
 
-- [ ] **2.2.1** `npm ci` → lint
-- [ ] **2.2.2** typecheck
-- [ ] **2.2.3** build
-- [ ] **2.2.4** (later Phase 6) tests must pass
+- [x] **2.2.1** `npm ci` → lint
+- [x] **2.2.2** typecheck
+- [x] **2.2.3** build
+- [x] **2.2.4** test step wired (`npm test` smoke; deeper suite = Phase 6)
 
 ### Step 2.3 — Security scan (filesystem)
 
-- [ ] **2.3.1** Trivy fs/deps job in Actions
+- [x] **2.3.1** Trivy fs/deps job in Actions
 - [ ] **2.3.2** You confirm job appears and runs
-- [ ] **2.3.3** Decide fail policy (critical = fail) — record in DECISIONS
+- [x] **2.3.3** Fail policy: CRITICAL + HIGH fail · ignore-unfixed · recorded in DECISIONS
 
-**You provide:** Actions enabled · paste failed logs if any  
+**You provide:** push · Actions green (or failed log snippet)  
 **I provide:** YAML · fix loops · site Pipeline section update
 
 ---

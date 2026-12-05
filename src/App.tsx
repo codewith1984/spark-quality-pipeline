@@ -30,19 +30,19 @@ const phases: ReadonlyArray<{
     id: '0',
     title: 'Foundation',
     detail: 'Scope, repo scaffold, local toolchain',
-    state: 'active',
+    state: 'done',
   },
   {
     id: '1',
     title: 'Website core',
     detail: 'Content system, polished UI, static deploy',
-    state: 'next',
+    state: 'done',
   },
   {
     id: '2',
     title: 'CI/CD pipeline',
-    detail: 'Lint, test, scan, build, push on every PR',
-    state: 'planned',
+    detail: 'Lint, typecheck, test, build, deploy on every push',
+    state: 'active',
   },
   {
     id: '3',
@@ -70,35 +70,35 @@ const doneItems = [
     detail: 'SPARK name, scope, and zero-cost constraint.',
   },
   {
-    title: 'Repo + Vite scaffold',
-    detail: 'React, TypeScript, Tailwind, lint, typecheck.',
+    title: 'Website live on GitHub Pages',
+    detail: 'React + TypeScript site deployed and public.',
   },
   {
-    title: 'Modern product UI',
-    detail: 'Depth cards, live status, pipeline, progress board.',
+    title: 'CI quality pipeline',
+    detail: 'Lint, typecheck, test, build on every push/PR.',
   },
   {
-    title: 'Plan + docs structure',
-    detail: 'PLAN.md and placeholders for Helm/workflows.',
+    title: 'Trivy filesystem scan',
+    detail: 'CRITICAL/HIGH dependency scan gates the pipeline.',
   },
 ] as const
 
 const nextItems = [
   {
-    title: 'GitHub remote + first push',
-    detail: 'Public repo so Actions and badges can run.',
+    title: 'Multi-stage Docker image',
+    detail: 'Package the static site for registry push.',
   },
   {
-    title: 'CI quality pipeline',
-    detail: 'Lint, typecheck, tests, Trivy, Docker build/push.',
+    title: 'GHCR push from CI',
+    detail: 'SHA-tagged images to ghcr.io/codewith1984/...',
   },
   {
     title: 'kind + Helm deploy',
-    detail: 'Local Kubernetes path with SHA-tagged images.',
+    detail: 'Local Kubernetes path with the chart release.',
   },
   {
-    title: 'kubectl guide + gates',
-    detail: 'Project commands and blocking quality checks.',
+    title: 'Deeper test suite',
+    detail: 'Vitest + blocking quality checks beyond smoke.',
   },
 ] as const
 
@@ -111,11 +111,11 @@ const flowSteps = [
 ] as const
 
 const gates: ReadonlyArray<{ name: string; state: GateState; tip: string }> = [
-  { name: 'Lint', state: 'ready', tip: 'Ready locally with Oxlint' },
-  { name: 'Typecheck', state: 'ready', tip: 'Ready locally with tsc' },
-  { name: 'Tests', state: 'pending', tip: 'Pending CI wiring' },
-  { name: 'Trivy', state: 'pending', tip: 'Pending security scan job' },
-  { name: 'Docker', state: 'pending', tip: 'Pending image build' },
+  { name: 'Lint', state: 'ready', tip: 'Oxlint in CI on every push/PR' },
+  { name: 'Typecheck', state: 'ready', tip: 'tsc in CI on every push/PR' },
+  { name: 'Tests', state: 'ready', tip: 'npm test wired in CI (smoke for now)' },
+  { name: 'Trivy', state: 'ready', tip: 'fs scan fails on CRITICAL/HIGH' },
+  { name: 'Docker', state: 'pending', tip: 'Pending multi-stage image build' },
   { name: 'Helm', state: 'pending', tip: 'Pending chart release' },
   { name: 'Deploy', state: 'pending', tip: 'Pending kind deploy' },
 ]

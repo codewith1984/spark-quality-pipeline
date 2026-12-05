@@ -20,6 +20,7 @@ A modern, transparent engineering portfolio system (React + TypeScript + Tailwin
 | Abbreviation | SPARK |
 | Expansion | Self-documenting Pipeline for Automated Release on Kubernetes |
 | Repo | `spark-quality-pipeline` |
+| Live site | https://codewith1984.github.io/spark-quality-pipeline/ |
 | Pipeline flow label (not the name) | Scan → Package → Automate → Release → Kubernetes |
 
 ---

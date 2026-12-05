@@ -7,7 +7,8 @@ on:
     branches: [main]
 
 jobs:
-  ci:
+  quality:
+    name: Quality gates
     runs-on: ubuntu-latest
 
     steps:
@@ -29,5 +30,18 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Test
+        run: npm run test
+
       - name: Build
         run: npm run build
+
+      - name: Security scan (Trivy fs)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+          ignore-unfixed: true
+          format: table
