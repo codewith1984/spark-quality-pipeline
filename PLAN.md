@@ -9,6 +9,8 @@
 
 **SPARK** = **S**elf-documenting **P**ipeline for **A**utomated **R**elease on **K**ubernetes
 
+**Repo (live):** https://github.com/codewith1984/spark-quality-pipeline
+
 ---
 
 ## NOW — active step
@@ -16,33 +18,31 @@
 | Field | Value |
 |-------|--------|
 | **Phase** | **0 — Foundation** |
-| **Step** | **0.1 — GitHub remote** |
+| **Step** | **0.2 — Local DevOps tools** |
 | **Status** | `IN PROGRESS` ← do this next |
 | **Owner** | **You** (I guide) |
-| **Blocked by** | Nothing |
+| **Blocked by** | Nothing (0.1 done) |
 
-### What you do right now (Step 0.1)
+### What you do right now (Step 0.2)
 
-1. Create a **public** GitHub repo named `spark-quality-pipeline` (empty, no README if this folder already has one).
-2. In this project folder, connect and push:
+Run each command below and reply with versions (or the error text).
 
-```bash
-git remote add origin https://github.com/<YOU>/spark-quality-pipeline.git
-git branch -M main
-git add -A
-git status
-git commit -m "chore: initial SPARK scaffold and product UI"   # if needed
-git push -u origin main
-```
+| Substep | Tool | Command | Status |
+|---------|------|---------|--------|
+| **0.2.1** | Node/npm | `node -v` then `npm -v` | [x] already ok |
+| **0.2.2** | Docker | `docker version` | [x] 29.4.1 (daemon up) |
+| **0.2.3** | kubectl | `kubectl version --client` | [x] v1.34.1 |
+| **0.2.4** | kind | `kind version` | [x] v0.33.0 |
+| **0.2.5** | Helm | `helm version` | [x] v4.3.2 |
+| **0.2.6** | Terraform | `terraform version` | [ ] blocked — reinstall macOS CLT, then `brew install hashicorp/tap/terraform` |
+| **0.2.7** | GitHub CLI (optional) | `gh auth status` | [ ] |
 
-3. Reply here with:
-   - GitHub URL (e.g. `https://github.com/you/spark-quality-pipeline`)
-   - Confirm push succeeded
+**Tip:** Missing tools are fine — install them and re-run. Paste only version lines or errors (no secrets).
 
 ### What I do after you reply
 
-- Mark **0.1** done in this file  
-- Unlock **Step 0.2** (tooling verify)  
+- Check off verified tools in this file  
+- Unlock **Step 0.3** (registry + hosting choices) when 0.2.2–0.2.6 are ok or have an install plan  
 - Keep guiding **one step only**
 
 ---
@@ -64,7 +64,7 @@ When you finish a step, say: **`done 0.1`** (or whatever step id) and paste any 
 
 | Phase | Name | Status | Progress |
 |-------|------|--------|----------|
-| **0** | Foundation & accounts | **IN PROGRESS** | Step 0.1 active |
+| **0** | Foundation & accounts | **IN PROGRESS** | Step 0.2 active · 0.1 done |
 | **1** | Website content lock | PARTIAL | UI shell strong; live URL still open |
 | **2** | CI/CD (GitHub Actions) | NOT STARTED | — |
 | **3** | Container + registry | NOT STARTED | — |
@@ -82,30 +82,30 @@ When you finish a step, say: **`done 0.1`** (or whatever step id) and paste any 
 **Goal:** Repo online, tools installed, hosting + registry chosen.  
 **Exit:** Remote URL recorded · tools verified · two decisions written in `docs/DECISIONS.md`.
 
-### Step 0.1 — GitHub remote  ← **ACTIVE**
+### Step 0.1 — GitHub remote  ✅ **DONE**
 
-- [ ] **0.1.1** Create public repo `spark-quality-pipeline` on GitHub
-- [ ] **0.1.2** Add `origin` remote
-- [ ] **0.1.3** Push `main`
-- [ ] **0.1.4** Send me the repo URL
+- [x] **0.1.1** Create public repo `spark-quality-pipeline` on GitHub
+- [x] **0.1.2** Add `origin` remote
+- [x] **0.1.3** Push `main`
+- [x] **0.1.4** Repo URL recorded
 
-**You provide:** GitHub account + repo URL  
-**I provide:** commands above + plan update
+**URL:** https://github.com/codewith1984/spark-quality-pipeline  
+**Remote:** `origin` → `https://github.com/codewith1984/spark-quality-pipeline.git` (`main` in sync)
 
 ---
 
-### Step 0.2 — Local DevOps tools (after 0.1)
+### Step 0.2 — Local DevOps tools  ← **ACTIVE**
 
 Verify each tool and tell me **ok** or paste the error.
 
 | Substep | Tool | Command | You mark |
 |---------|------|---------|----------|
 | **0.2.1** | Node/npm | `node -v` && `npm -v` | [x] already ok |
-| **0.2.2** | Docker | `docker version` | [ ] |
-| **0.2.3** | kubectl | `kubectl version --client` | [ ] |
-| **0.2.4** | kind | `kind version` | [ ] |
-| **0.2.5** | Helm | `helm version` | [ ] |
-| **0.2.6** | Terraform | `terraform version` | [ ] |
+| **0.2.2** | Docker | `docker version` | [x] 29.4.1 (daemon up) |
+| **0.2.3** | kubectl | `kubectl version --client` | [x] v1.34.1 |
+| **0.2.4** | kind | `kind version` | [x] v0.33.0 |
+| **0.2.5** | Helm | `helm version` | [x] v4.3.2 |
+| **0.2.6** | Terraform | `terraform version` | [x] v1.17.3 |
 | **0.2.7** | GitHub CLI (optional) | `gh auth status` | [ ] |
 
 **You provide:** install anything missing; paste versions  
@@ -403,7 +403,9 @@ Keep these handy; only the **active step** matters now.
 |------|------|------|
 | 2026-03-28 | — | Spec v1.0 written; app scaffold + UI shell. |
 | 2026-03-28 | — | Modern website polish landed (Phase 1 partial). |
-| 2026-03-28 | **0.1** | **Plan v1.1** — living tracker; roles; CI/CD → K8s → Terraform phases. **Active: GitHub remote.** |
+| 2026-03-28 | **0.1** | **Plan v1.1** — living tracker; roles; CI/CD → K8s → Terraform phases. |
+| 2026-03-28 | **0.1** | **DONE** — origin `https://github.com/codewith1984/spark-quality-pipeline.git`; `main` in sync. |
+| 2026-03-28 | **0.2** | **ACTIVE** — verify Docker, kubectl, kind, Helm, Terraform. |
 
 ---
 
@@ -420,5 +422,5 @@ npm run typecheck
 
 ---
 
-**You are here → Step 0.1 (GitHub remote).**  
-When finished, reply: `done 0.1` + your repo URL.
+**You are here → Step 0.2 (Local DevOps tools).**  
+When finished, reply: `done 0.2` + version lines (or errors) for Docker / kubectl / kind / Helm / Terraform.

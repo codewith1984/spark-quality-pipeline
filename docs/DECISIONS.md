@@ -30,15 +30,21 @@ Record locked choices here. Open items stay open until you pick.
 | Observability | Light probes/health only | No full Prom/Grafana |
 | kubectl docs | Project commands only | No generic encyclopedia |
 
-## Open — you must choose (Phase 0.3)
+## Locked in Phase 0
+
+| Decision | Value | Status |
+|----------|-------|--------|
+| GitHub remote URL | https://github.com/codewith1984/spark-quality-pipeline | **LOCKED** (step 0.1) |
+| GitHub user/org | `codewith1984` | **LOCKED** |
+| Container registry | GHCR | **LOCKED** |
+| Static site host | GitHub Pages | **LOCKED** |
+| Image name | ghcr.io/codewith1984/spark-quality-pipeline | **LOCKED** |
+
+## Open — later phases
 
 | Decision | Options | Status | Your value |
 |----------|---------|--------|------------|
-| GitHub remote URL | `https://github.com/<you>/spark-quality-pipeline` | **OPEN** | |
-| Container registry | **A)** GHCR (recommended) · **B)** Docker Hub | **OPEN** | |
-| Static site host | **A)** GitHub Pages (recommended) · **B)** Vercel | **OPEN** | |
 | Terraform v1 path | **A)** Helm/kube modules · **B)** kind automation · **C)** defer | **OPEN** (Phase 5) | |
-| Image name | e.g. `ghcr.io/<you>/spark-quality-pipeline` | **OPEN** | |
 | Personal site case-study card | yes / later / no | OPEN (default later) | |
 
 ## Security rules
@@ -54,3 +60,5 @@ Record locked choices here. Open items stay open until you pick.
 | 2026-03-28 | Initial decisions. |
 | 2026-03-28 | Aligned to Spec v1.0 (primary site, kubectl 3.5, light observability). |
 | 2026-03-28 | **v1.1 plan:** living steps; Terraform phase (local/$0); active work = GitHub remote. |
+| 2026-03-28 | **0.1 done:** remote locked to https://github.com/codewith1984/spark-quality-pipeline · active = tool verify (0.2). |
+| 2026-03-28 | **0.3 done:** Registry = GHCR, Host = GitHub Pages, Image = ghcr.io/codewith1984/spark-quality-pipeline. |

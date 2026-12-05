@@ -2,7 +2,9 @@
 
 **Plan:** `PLAN.md` v1.1  
 **Phase status:** IN PROGRESS  
-**Active step:** **0.1 — GitHub remote**
+**Active step:** **0.2 — Local DevOps tools**
+
+**Repo:** https://github.com/codewith1984/spark-quality-pipeline
 
 ## How this phase works
 
@@ -15,36 +17,28 @@
 
 | Step | Name | Status |
 |------|------|--------|
-| 0.1 | GitHub remote | **ACTIVE** |
-| 0.2 | Local DevOps tools | Waiting |
+| 0.1 | GitHub remote | **DONE** — https://github.com/codewith1984/spark-quality-pipeline |
+| 0.2 | Local DevOps tools | **ACTIVE** |
 | 0.3 | Registry + hosting decisions | Waiting |
 | 0.4 | Repo settings | Waiting |
 
-## Step 0.1 — what you do
+## Step 0.1 — done
 
-1. Create public repo: `spark-quality-pipeline`
-2. Push this folder to `main`
-3. Send Grok the HTTPS repo URL
+- [x] Public repo `spark-quality-pipeline`
+- [x] `origin` → `https://github.com/codewith1984/spark-quality-pipeline.git`
+- [x] `main` pushed and in sync with `origin/main`
 
-```bash
-git remote add origin https://github.com/<YOU>/spark-quality-pipeline.git
-git branch -M main
-git add -A
-git commit -m "chore: initial SPARK scaffold and product UI"
-git push -u origin main
-```
+## Step 0.2 — tools to verify (now)
 
-## Step 0.2 — tools to verify (later)
-
-| Tool | Command |
-|------|---------|
-| Docker | `docker version` |
-| kubectl | `kubectl version --client` |
-| kind | `kind version` |
-| Helm | `helm version` |
-| Terraform | `terraform version` |
-
-Node/npm already OK for this project.
+| Tool | Command | Status |
+|------|---------|--------|
+| Node/npm | `node -v` / `npm -v` | ok (project already runs) |
+| Docker | `docker version` | ok — 29.4.1 (daemon up) |
+| kubectl | `kubectl version --client` | ok — v1.34.1 |
+| kind | `kind version` | ok — v0.33.0 |
+| Helm | `helm version` | ok — v4.3.2 |
+| Terraform | `terraform version` | ok — v1.17.3 |
+| gh (optional) | `gh auth status` | pending |
 
 ## Step 0.3 — decisions (later)
 
@@ -53,7 +47,7 @@ Node/npm already OK for this project.
 
 ## Exit criteria
 
-- [ ] Public repo URL recorded
+- [x] Public repo URL recorded
 - [ ] Docker, kubectl, kind, Helm, Terraform verified (or install plan noted)
 - [ ] Registry + hosting written in `docs/DECISIONS.md`
 
@@ -64,3 +58,4 @@ Node/npm already OK for this project.
 - [x] Matrix theme + product UI shell
 - [x] `PLAN.md` living tracker v1.1
 - [x] `npm run dev` works
+- [x] GitHub remote + first push
