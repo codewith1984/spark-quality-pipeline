@@ -36,13 +36,21 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Do not use aquasecurity/trivy-action@<tag> here.
+      # CI #3/#4 failed: GitHub could not resolve action tags 0.30.0 or 0.28.0.
+      # Install the Trivy binary and scan with the CLI instead (same gates).
+      - name: Install Trivy
+        run: |
+          mkdir -p "${HOME}/.local/bin"
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \
+            | sh -s -- -b "${HOME}/.local/bin"
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+
       - name: Security scan (Trivy fs)
-        # 0.30.0 is not a published tag on aquasecurity/trivy-action (CI #3 failed to resolve it)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          severity: CRITICAL,HIGH
-          exit-code: '1'
-          ignore-unfixed: true
-          format: table
+        run: >
+          trivy fs
+          --severity CRITICAL,HIGH
+          --exit-code 1
+          --ignore-unfixed
+          --format table
+          .
