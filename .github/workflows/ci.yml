@@ -37,7 +37,8 @@ jobs:
         run: npm run build
 
       - name: Security scan (Trivy fs)
-        uses: aquasecurity/trivy-action@0.30.0
+        # 0.30.0 is not a published tag on aquasecurity/trivy-action (CI #3 failed to resolve it)
+        uses: aquasecurity/trivy-action@0.28.0
         with:
           scan-type: fs
           scan-ref: .
